@@ -1,45 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Lora:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #E8750A;
-  --color-primary-light: #F59E0B;
-  --color-primary-warm: #FBBF24;
-  --color-primary-soft: #FCD34D;
-  --color-bg-base: #FFF8F0;
-  --color-bg-card: #FFF1E6;
-  --color-bg-card-alt: #FEF3C7;
-  --color-text-heading: #78350F;
-  --color-text-body: #92400E;
-  --color-text-muted: #B45309;
-  --color-text-light: #D97706;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #7EE7D4;
+  --color-primary-light: #A0EDDD;
+  --color-primary-warm: #64C9B5;
+  --color-primary-soft: #D0F5E8;
+  --color-bg-base: #1A4A42;
+  --color-bg-card: #0F3734;
+  --color-bg-card-alt: #1E5A52;
+  --color-text-heading: #FFFFFF;
+  --color-text-body: #E8E8E8;
+  --color-text-muted: #A8A8A8;
+  --color-text-light: #7EE7D4;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Lora', system-ui, sans-serif;
+  --font-mono: 'Courier New', monospace;
 }
 
 /* ====== Base Styles ====== */
 body {
   background-color: var(--color-bg-base);
   color: var(--color-text-body);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #FBBF24;
-  color: #78350F;
+  background-color: #7EE7D4;
+  color: #1A4A42;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 /* ====== Animated Gradient Background ====== */
 .animated-gradient {
   background: linear-gradient(
     135deg,
-    #FEFCE8 0%,
-    #FEF3C7 15%,
-    #FDE68A 30%,
-    #FED7AA 50%,
-    #FDBA74 65%,
-    #FEF3C7 80%,
-    #ECFCCB 100%
+    #0F3734 0%,
+    #1A4A42 15%,
+    #146B5F 30%,
+    #0E5950 50%,
+    #1A4A42 65%,
+    #2D6B63 80%,
+    #1A4A42 100%
   );
   background-size: 400% 400%;
   animation: gradientShift 12s ease infinite;
@@ -101,13 +109,13 @@ body {
 
 /* ====== Floating Navigation ====== */
 .nav-pill {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(255, 248, 240, 0.85);
-  border: 1px solid rgba(232, 117, 10, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(26, 74, 66, 0.85);
+  border: 1px solid rgba(126, 231, 212, 0.15);
   box-shadow:
-    0 4px 24px rgba(120, 53, 15, 0.06),
-    0 1px 3px rgba(120, 53, 15, 0.04);
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* ====== Custom Scrollbar ====== */
@@ -120,12 +128,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FBBF24;
+  background: #7EE7D4;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F59E0B;
+  background: #A0EDDD;
 }
 
 /* ====== Work Card Hover ====== */
@@ -135,8 +143,8 @@ body {
 }
 
 .work-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(120, 53, 15, 0.1);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(126, 231, 212, 0.15);
 }
 
 /* ====== Smooth Link Underlines ====== */
@@ -151,7 +159,7 @@ body {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--color-primary);
+  background: #7EE7D4;
   transition: width 0.3s ease;
 }
 

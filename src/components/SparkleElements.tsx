@@ -6,7 +6,7 @@ interface SparkleProps {
   color?: string;
 }
 
-function Sparkle({ className = "", size = 28, color = "#E8750A" }: SparkleProps) {
+function Sparkle({ className = "", size = 28, color = "#FFFFFF" }: SparkleProps) {
   return (
     <svg
       width={size}
@@ -18,6 +18,7 @@ function Sparkle({ className = "", size = 28, color = "#E8750A" }: SparkleProps)
       <path
         d="M12 0C12 0 12 8.5 12 12C12 12 3.5 12 0 12C0 12 8.5 12 12 12C12 12 12 20.5 12 24C12 24 12 15.5 12 12C12 12 20.5 12 24 12C24 12 15.5 12 12 12Z"
         fill={color}
+        opacity="0.9"
       />
     </svg>
   );
@@ -26,28 +27,29 @@ function Sparkle({ className = "", size = 28, color = "#E8750A" }: SparkleProps)
 export default function SparkleElements() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Top right sparkle */}
-      <div className="sparkle sparkle-delay-1 absolute top-[15%] right-[15%]">
-        <Sparkle size={36} color="#E8750A" />
+      {/* Top right large sparkle */}
+      <div className="sparkle sparkle-delay-1 absolute top-[12%] right-[12%]">
+        <Sparkle size={48} color="#FFFFFF" />
       </div>
 
-      {/* Left sparkle */}
-      <div className="sparkle sparkle-delay-2 absolute top-[35%] left-[8%]">
-        <Sparkle size={24} color="#F59E0B" />
+      {/* Top left sparkle */}
+      <div className="sparkle sparkle-delay-2 absolute top-[20%] left-[10%]">
+        <Sparkle size={32} color="#FFFFFF" />
       </div>
 
-      {/* Bottom center-right sparkle */}
-      <div className="sparkle sparkle-delay-3 absolute top-[25%] right-[30%]">
-        <Sparkle size={20} color="#FBBF24" />
+      {/* Center-right sparkle */}
+      <div className="sparkle sparkle-delay-3 absolute top-[45%] right-[8%]">
+        <Sparkle size={40} color="#FFFFFF" />
       </div>
 
-      {/* Additional smaller sparkles */}
-      <div className="sparkle absolute top-[50%] left-[20%]">
-        <Sparkle size={16} color="#FCD34D" />
+      {/* Bottom center sparkle */}
+      <div className="sparkle absolute top-[70%] left-[12%]">
+        <Sparkle size={28} color="#FFFFFF" />
       </div>
 
-      <div className="sparkle sparkle-delay-2 absolute top-[18%] left-[35%]">
-        <Sparkle size={30} color="#E8750A" />
+      {/* Additional top center-left sparkle */}
+      <div className="sparkle sparkle-delay-2 absolute top-[15%] left-[45%]">
+        <Sparkle size={36} color="#FFFFFF" />
       </div>
     </div>
   );
