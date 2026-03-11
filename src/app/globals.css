@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary: #E8750A;
+  --color-primary-light: #F59E0B;
+  --color-primary-warm: #FBBF24;
+  --color-primary-soft: #FCD34D;
+  --color-bg-base: #FFF8F0;
+  --color-bg-card: #FFF1E6;
+  --color-bg-card-alt: #FEF3C7;
+  --color-text-heading: #78350F;
+  --color-text-body: #92400E;
+  --color-text-muted: #B45309;
+  --color-text-light: #D97706;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ====== Base Styles ====== */
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-body);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #FBBF24;
+  color: #78350F;
+}
+
+/* ====== Animated Gradient Background ====== */
+.animated-gradient {
+  background: linear-gradient(
+    135deg,
+    #FEFCE8 0%,
+    #FEF3C7 15%,
+    #FDE68A 30%,
+    #FED7AA 50%,
+    #FDBA74 65%,
+    #FEF3C7 80%,
+    #ECFCCB 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 25%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 0% 75%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ====== Sparkle Animations ====== */
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  25% {
+    transform: translateY(-12px) rotate(45deg) scale(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-6px) rotate(90deg) scale(0.95);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-15px) rotate(135deg) scale(1.05);
+    opacity: 1;
+  }
+}
+
+.sparkle {
+  animation: sparkleFloat 6s ease-in-out infinite;
+}
+
+.sparkle-delay-1 {
+  animation-delay: -1.5s;
+}
+
+.sparkle-delay-2 {
+  animation-delay: -3s;
+}
+
+.sparkle-delay-3 {
+  animation-delay: -4.5s;
+}
+
+/* ====== Floating Navigation ====== */
+.nav-pill {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 248, 240, 0.85);
+  border: 1px solid rgba(232, 117, 10, 0.12);
+  box-shadow:
+    0 4px 24px rgba(120, 53, 15, 0.06),
+    0 1px 3px rgba(120, 53, 15, 0.04);
+}
+
+/* ====== Custom Scrollbar ====== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FBBF24;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+/* ====== Work Card Hover ====== */
+.work-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(120, 53, 15, 0.1);
+}
+
+/* ====== Smooth Link Underlines ====== */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
 }
